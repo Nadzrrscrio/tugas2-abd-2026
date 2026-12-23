@@ -1,5 +1,9 @@
 name: Lint and App Validation
 
+# CI: berjalan setiap push dan pull request.
+# Job "validate" dijadikan status check wajib di branch main (lihat docs/tutorial_deploy.md, Langkah 3),
+# sehingga hanya kode yang lolos yang bisa di-merge, lalu dideploy otomatis oleh Streamlit Community Cloud.
+
 on:
   push:
   pull_request:
@@ -15,11 +19,13 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install ruff
+          pip install ruff pytest
           pip install -r requirements.txt
       - name: Validate Python modules compilation
         run: python -m compileall src app.py
       - name: Lint Python code with ruff
-        run: ruff check src app.py --select=E9,F63,F7,F82 --show-source
+        run: ruff check src app.py --select=E9,F63,F7,F82 --output-format=full
+      - name: Run tests
+        run: python -m pytest -q
       - name: Check architecture documentation exists
         run: test -f docs/architecture.md

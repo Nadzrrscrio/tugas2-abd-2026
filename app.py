@@ -124,7 +124,7 @@ with tab1:
             hovermode="x unified",
             xaxis=dict(rangeslider=dict(visible=True))
         )
-        st.plotly_chart(fig_tren, use_container_width=True)
+        st.plotly_chart(fig_tren, width="stretch")
     else:
         st.warning("Tidak ada data yang cocok dengan kombinasi filter terpilih.")
 
@@ -138,8 +138,8 @@ with tab2:
             color="wilayah",
             template="plotly_white"
         )
-        st.plotly_chart(fig_box, use_container_width=True)
+        st.plotly_chart(fig_box, width="stretch")
 
 with tab3:
     st.subheader("Cuplikan Data Terstruktur")
-    st.dataframe(df_terfilter.head(100).to_pandas(), use_container_width=True)
+    st.dataframe(df_terfilter.head(100).to_pandas(), width="stretch")

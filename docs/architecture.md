@@ -44,7 +44,8 @@ flowchart TD
     C -->|Hasil Ringkas Terstruktur| D[Streamlit Caching Layer @st.cache_data]
     D --> E[Interactive UI Controls: Sidebar Widgets & Date Pickers]
     E --> F[Plotly Express / Altair Charts]
-    F --> G[HuggingFace Spaces Live Web App]
+    F --> G[Streamlit Community Cloud Live Web App]
+    H[HuggingFace Datasets: Parquet hasil olahan] -.->|read_parquet hf://| B
 ```
 
 ---
@@ -60,7 +61,7 @@ flowchart TD
 
 ### 4.3 Strategi Optimasi Memori & Caching Streamlit
 - Bagaimana mencegah aplikasi reload lambat saat pengguna mengubah filter? (Gunakan `@st.cache_data` pada fungsi kueri berat).
-- Batas memori cloud HuggingFace Spaces gratis adalah 16GB RAM; pastikan tidak menyimpan dataset mentah 1 juta baris langsung di memori Streamlit session state!
+- Streamlit Community Cloud gratis hanya menyediakan memori sekitar 1 GB untuk satu aplikasi. Jangan memuat dataset mentah 1 juta baris ke memori Streamlit; simpan Parquet hasil olahan di HuggingFace Datasets dan biarkan DuckDB mengirim hasil ringkas saja.
 
 ---
 
@@ -80,8 +81,10 @@ flowchart TD
 
 ## 6. Pembagian Tugas & Tanggung Jawab Anggota Tim
 
-| Anggota Tim | Tanggung Jawab Utama di Phase 1 - 4 |
-|-------------|-------------------------------------|
-| Mahasiswa 1 | Desain arsitektur, data pipeline, dan integrasi Dockerfile |
-| Mahasiswa 2 | Penyusunan kueri analitik DuckDB dan optimasi partisi Parquet |
-| Mahasiswa 3 | Desain antarmuka Streamlit, visualisasi Plotly, dan deployment ke HF Spaces |
+Setiap anggota memegang satu peran, dan nilai perorangan dihitung dari rubrik peran tersebut (lihat bagian **Penilaian** di `README.md`).
+
+| Anggota Tim | Peran | Tanggung Jawab Utama di Phase 1 - 4 |
+|-------------|-------|-------------------------------------|
+| Mahasiswa 1 | Data Backend | Pengunduhan dan pembersihan data, Parquet di HuggingFace Datasets, `src/queries.py`, test di `tests/` |
+| Mahasiswa 2 | Aplikasi Frontend | `app.py`: filter, visualisasi Plotly, caching, narasi insight |
+| Mahasiswa 3 | Repo & Deploy Maintainer | Branch protection dan review PR, GitHub Actions, Dockerfile, deploy ke Streamlit Community Cloud, README |

@@ -20,6 +20,10 @@ data/processed/
 *.tar.gz
 !data/README.md
 
+# Rahasia (token HF, API key): isi lewat Secrets di Streamlit Community Cloud, jangan di-commit
+.env
+.streamlit/secrets.toml
+
 # OS
 .DS_Store
 Thumbs.db

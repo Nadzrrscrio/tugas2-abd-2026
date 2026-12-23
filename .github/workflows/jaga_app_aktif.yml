@@ -1,0 +1,38 @@
+name: Jaga Dashboard Tetap Aktif
+
+# Streamlit Community Cloud menidurkan aplikasi setelah sekitar 12 jam tanpa pengunjung.
+# Workflow ini membuka dashboard dengan browser headless setiap 6 jam (lebih rapat dari 12 jam
+# karena jadwal GitHub bisa terlambat), dan membangunkannya jika sedang tidur.
+# Isi URL dashboard di Settings → Secrets and variables → Actions → Variables: STREAMLIT_URL.
+# Langkah lengkap: docs/tutorial_deploy.md, Langkah 8.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"      # menit 17 setiap 6 jam (UTC); hindari menit 0 yang paling padat
+  workflow_dispatch:            # tombol "Run workflow" untuk uji manual
+
+jobs:
+  kunjungi:
+    if: vars.STREAMLIT_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pasang Playwright dan Chromium
+        run: |
+          pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium
+      - name: Buka dashboard
+        env:
+          STREAMLIT_URL: ${{ vars.STREAMLIT_URL }}
+        run: python .github/scripts/bangunkan_app.py
+      - name: Simpan tangkapan layar jika gagal
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gagal-bangun
+          path: gagal_bangun.png
+          if-no-files-found: ignore

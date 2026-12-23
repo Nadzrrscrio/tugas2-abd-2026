@@ -6,6 +6,8 @@ Folder ini digunakan untuk menempatkan dataset yang dipakai dalam dashboard anal
 
 ---
 
+> **Data teks:** boleh jika setiap baris memiliki kolom waktu dan kategori/wilayah. Hasil NLP disimpan sebagai kolom baru dalam Parquet (lihat README utama, bagian Jenis Data).
+
 ## Informasi Dataset Kelompok
 
 - **Nama Dataset:** [Isi nama dataset]
