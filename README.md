@@ -81,9 +81,9 @@ Identitas lengkap (nama, NIM, akun GitHub, peran) dicantumkan di [`identitas.md`
 
 | No | Nama | Peran | Wilayah Kerja Utama |
 |:--:|------|-------|---------------------|
-| 1 | [Nama Mahasiswa 1] | **Data Backend** | `src/`, `tests/`, `data/README.md`, dataset di HuggingFace Datasets |
-| 2 | [Nama Mahasiswa 2] | **Aplikasi Frontend** | `app.py`, `pages/` (jika ada), `.streamlit/config.toml` |
-| 3 | [Nama Mahasiswa 3] | **Repo & Deploy Maintainer** | `.github/`, `Dockerfile`, `requirements.txt`, `README.md`, pengaturan repo dan Streamlit Community Cloud |
+| 1 | Nadzar Secario Djaku | **Data Backend** | `src/`, `tests/`, `data/README.md`, dataset di HuggingFace Datasets |
+| 2 | Nadzar Secario Djaku | **Aplikasi Frontend** | `app.py`, `pages/` (jika ada), `.streamlit/config.toml` |
+| 3 | Nadzar Secario Djaku | **Repo & Deploy Maintainer** | `.github/`, `Dockerfile`, `requirements.txt`, `README.md`, pengaturan repo dan Streamlit Community Cloud |
 
 Kelompok 2 orang: salah satu anggota merangkap **Repo & Deploy Maintainer**.
 
