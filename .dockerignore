@@ -1,0 +1,15 @@
+.git
+.gitignore
+.venv
+venv
+env
+__pycache__
+*.pyc
+.pytest_cache
+data/raw
+data/processed
+*.csv
+*.parquet
+*.zip
+.env
+.streamlit/secrets.toml
