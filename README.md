@@ -91,7 +91,7 @@ Kelompok 2 orang: salah satu anggota merangkap **Repo & Deploy Maintainer**.
 
 ## Tautan Produk Data
 
-- **Live Dashboard (Streamlit Community Cloud):** `https://[nama-app].streamlit.app`
+- **Live Dashboard (Streamlit Community Cloud):** https://ihsg-analytics-nadzar.streamlit.app
 - **Dataset Olahan (HuggingFace Datasets):** `https://huggingface.co/datasets/Nadzrrscrio/ihsg-stock-processed`
 - **Video Presentasi (3–4 Menit):** `https://youtu.be/[video_id]` atau Google Drive Link
 
@@ -158,17 +158,23 @@ Streamlit Community Cloud **tidak memakai Docker**: environment dibangun dari `r
 
 ## Insight Utama
 
-Tuliskan minimal 5 temuan yang didukung data dari dashboard (satu butir per temuan, sebutkan angka/grafiknya).
-
-1. [Isi insight 1]
+1. **Tren dan Pemulihan Saham Bluechip (Tab Tren Temporal & Volume):** Pada rentang 2018-2023, lima saham unggulan (`BBCA`, `BBRI`, `BMRI`, `TLKM`, `ASII`) mencatat 6.550 observasi dengan rata-rata harga penutupan **Rp 5.481** (naik **+33,3%** dibanding periode sebelumnya) dan total volume perdagangan **531,41 miliar lembar** (+12,3%). Walaupun sempat turun tajam pada awal pandemi 2020, garis Moving Average memperlihatkan tren pemulihan yang konsisten hingga awal 2023.
+2. **Segmentasi Profil Risiko dan Return Emiten (Tab Risiko, Distribusi & Clustering):** Pengelompokan 819 emiten aktif dengan K-Means (`k=4`, Silhouette Score **0,2449**) menempatkan sebagian besar emiten di klaster *Stabil / Risiko Rendah* (335 emiten) dan *Dinamis / Risiko Menengah* (285 emiten), diikuti *Moderat / Likuid* (191 emiten), serta 8 emiten pada klaster *Volatil / Risiko Tinggi*. Grafik scatter memperlihatkan saham-saham berkapitalisasi besar cenderung memiliki volatilitas lebih rendah dan pergerakan lebih terjaga.
+3. **Deteksi Anomali Return Harian dengan IQR (Tab Risiko, Distribusi & Clustering):** Dari seluruh 2.469.582 baris transaksi (2001-2023), terdapat **585.097 observasi** dengan return harian di luar batas normal IQR per emiten. Pada kelompok Top 5 Bluechip periode 2018-2023, proporsinya jauh lebih kecil yaitu **6,50%** (426 dari 6.550 observasi), dan metode IQR per emiten menjaga harga asli saham bernilai tinggi tetap utuh tanpa terpotong.
+4. **Emiten Terlikuid dan Siklus Hari Perdagangan (Tab Likuiditas, Siklus & Model ML):** Sepanjang 2001-2023, tiga emiten dengan akumulasi volume lembar terbesar adalah **`BUMI`**, **`MYRX`**, dan **`BBRI`**. Pada grafik siklus mingguan (Senin sampai Jumat), terlihat pola *Monday effect* di mana hari **Senin** mencatat rata-rata return negatif (**-0,0374%**), sementara hari **Rabu** memberikan rata-rata return tertinggi (**+0,1288%**), diikuti **Jumat** (**+0,1067%**) dan **Kamis** (**+0,1022%**).
+5. **Korelasi Harga dan Volume Transaksi (Tab Likuiditas, Siklus & Model ML):** Heatmap korelasi OHLCV yang dihitung langsung oleh DuckDB menunjukkan korelasi positif sangat kuat (mendekati **1,00**) antar empat variabel harga (`open`, `high`, `low`, `close`), tetapi korelasinya terhadap `volume` sangat lemah. Artinya, saham dengan jumlah lembar perdagangan terbesar tidak selalu saham dengan harga per lembar paling mahal.
+6. **Evaluasi Model Prediksi Volatilitas 5 Hari ke Depan (Tab Likuiditas, Siklus & Model ML):** Menggunakan pembagian waktu untuk mencegah kebocoran data (latih < 2021 sebanyak 300.000 sampel; uji 2021-2023 sebanyak **390.942 baris**), model `HistGradientBoostingRegressor` menghasilkan **RMSE 2,2103**, **MAE 1,3347**, dan **$R^2$ 0,2873**, lebih baik daripada baseline `Ridge Regression` (RMSE 2,2449, MAE 1,3889, $R^2$ 0,2648). Fitur paling dominan dari *permutation feature importance* adalah **`vol_20d` (0,2676)** dan **`rentang_intraday_pct` (0,0733)**, yang menandakan adanya pola *volatility clustering* di BEI.
 
 ---
 
 ## Etika Data dan UU PDP
 
-Jelaskan apakah dataset memuat data pribadi (UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi), risiko yang mungkin muncul dari dashboard, dan cara tim melindunginya (misalnya anonimisasi, agregasi per wilayah, tidak menampilkan baris individu).
+Dataset yang digunakan (**Indonesia Stock Dataset / IHSG 2001-2023**) merupakan data transaksi agregat pasar modal publik per kode emiten (`open`, `high`, `low`, `close`, `volume`) yang bersumber dari Kaggle dengan lisensi ODbL / Public Domain. Dataset ini **tidak memuat data pribadi individu** sebagaimana diatur dalam **UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)**, karena tidak mengandung nama investor, NIK, nomor rekening, alamat, maupun jejak transaksi perorangan.
 
-[Isi pembahasan etika data]
+Meskipun tidak mengandung data pribadi, tetap ada beberapa risiko etis dari dashboard analitik pasar saham yang perlu diantisipasi:
+- **Risiko salah tafsir sebagai saran investasi:** Pengguna awam bisa saja menganggap grafik tren atau prediksi volatilitas sebagai rekomendasi beli/jual saham, padahal data historis tidak menjamin kinerja di masa depan. Sebagai langkah perlindungan, dashboard mencantumkan disclaimer jelas di footer dan Insight 6 bahwa seluruh tampilan bersifat edukatif dan eksploratif.
+- **Risiko bias data historis dan keterbatasan model:** Pergerakan harga historis dapat dipengaruhi aksi korporasi (seperti *stock split*), emiten yang sudah delisting, dan sentimen makro di luar data OHLCV. Nilai $R^2$ model prediksi volatilitas (0,2873) serta aturan pembersihan data ditampilkan secara terbuka di dashboard dan `data/README.md` agar pengguna tidak mengambil kesimpulan berlebihan.
+- **Keamanan data dan kredensial:** Aplikasi tidak mengumpulkan data pribadi pengunjung, tidak menyimpan token atau rahasia di repositori, serta hanya membaca data publik yang sudah dibersihkan dan diagregasi dari HuggingFace Datasets.
 
 ---
 
@@ -268,7 +274,7 @@ Kelompok 2 orang: anggota yang merangkap Maintainer dinilai dengan rata-rata rub
 ## Pernyataan Penggunaan AI (AI Disclosure Statement)
 
 Wajib diisi oleh seluruh kelompok:
-- **Apakah menggunakan AI (ChatGPT / Claude / GitHub Copilot / LLM lain)?** [Ya / Tidak]
-- **Jika Ya, sebutkan alat yang digunakan:** [Sebutkan alat]
-- **Komponen mana yang dibantu AI:** [Misal: saran kueri SQL window function, perbaikan CSS layout]
+- **Apakah menggunakan AI (ChatGPT / Claude / GitHub Copilot / LLM lain)?** Ya
+- **Jika Ya, sebutkan alat yang digunakan:** Gemini
+- **Komponen mana yang dibantu AI:** Referensi kueri DuckDB dan Polars, referensi konfigurasi visualisasi Plotly/layout Streamlit, serta debugging error CI/CD.
 - **Komitmen Tim:** Seluruh anggota tim memahami sepenuhnya kode yang diserahkan dan bertanggung jawab penuh atas integritas serta fungsionalitas aplikasi saat evaluasi/presentasi.
