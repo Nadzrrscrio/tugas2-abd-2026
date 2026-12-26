@@ -92,8 +92,8 @@ Kelompok 2 orang: salah satu anggota merangkap **Repo & Deploy Maintainer**.
 ## Tautan Produk Data
 
 - **Live Dashboard (Streamlit Community Cloud):** https://ihsg-analytics-nadzar.streamlit.app
-- **Dataset Olahan (HuggingFace Datasets):** `https://huggingface.co/datasets/Nadzrrscrio/ihsg-stock-processed`
-- **Video Presentasi (3–4 Menit):** `https://youtu.be/[video_id]` atau Google Drive Link
+- **Dataset Olahan (HuggingFace Datasets):** https://huggingface.co/datasets/Nadzrrscrio/ihsg-stock-processed
+- **Video Presentasi (3–4 Menit):** https://youtu.be/A2Xu1I_pnLs
 
 ---
 
